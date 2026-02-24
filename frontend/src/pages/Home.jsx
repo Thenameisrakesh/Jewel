@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { ArrowRight } from 'lucide-react';
@@ -8,7 +8,7 @@ const Home = () => {
     const [featuredProducts, setFeaturedProducts] = useState([]);
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/products')
+        api.get('/products')
             .then(res => setFeaturedProducts(res.data.slice(0, 4)))
             .catch(err => console.error(err));
     }, []);

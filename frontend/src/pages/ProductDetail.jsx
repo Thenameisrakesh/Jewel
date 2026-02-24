@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../api';
 import { useCart } from '../context/CartContext';
 import PurchaseSelection from '../components/PurchaseSelection';
 import { ChevronLeft, Shield, Truck, RefreshCw } from 'lucide-react';
@@ -12,7 +12,7 @@ const ProductDetail = () => {
     const { addToCart } = useCart();
 
     useEffect(() => {
-        axios.get(`http://localhost:5000/api/products/${id}`)
+        api.get(`/products/${id}`)
             .then(res => {
                 setProduct(res.data);
                 setLoading(false);
@@ -26,7 +26,7 @@ const ProductDetail = () => {
     const handleAddToCart = async (purchaseType) => {
         // Still notify backend for analytics/mock processing
         try {
-            axios.post('http://localhost:5000/api/cart', {
+            api.post('/cart', {
                 productId: product.id,
                 purchaseType: purchaseType
             });

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Search, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../api';
 
 const SearchModal = ({ isOpen, onClose }) => {
     const [query, setQuery] = useState('');
@@ -17,7 +17,7 @@ const SearchModal = ({ isOpen, onClose }) => {
             inputRef.current?.focus();
 
             if (allProducts.length === 0) {
-                axios.get('http://localhost:5000/api/products')
+                api.get('/products')
                     .then(res => setAllProducts(res.data))
                     .catch(err => console.error('Search fetch error:', err));
             }

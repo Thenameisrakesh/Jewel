@@ -1,9 +1,9 @@
 # Dependency directories
 node_modules/
 
-# Database files
-*.db
-*.sqlite
+# Database files (Allowing for Netlify static catalog)
+# *.db
+# *.sqlite
 
 # Logs
 *.log

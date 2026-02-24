@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api';
 import ProductCard from '../components/ProductCard';
 
 const Products = () => {
@@ -11,7 +11,7 @@ const Products = () => {
     const categories = ['All', 'Gold', 'Silver', 'Diamond'];
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/products')
+        api.get('/products')
             .then(res => {
                 setProducts(res.data);
                 setFilteredProducts(res.data);
